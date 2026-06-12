@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAML Assertion Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">IAM Debug Tool</p>
+          <h1>SAML Assertion Viewer</h1>
+        </div>
+        <button id="exportButton" class="secondary-button" type="button" disabled>
+          Export Markdown Report
+        </button>
+      </header>
+
+      <section class="input-section" aria-labelledby="input-title">
+        <div class="section-heading">
+          <h2 id="input-title">Raw SAML Response</h2>
+          <button id="decodeButton" class="primary-button" type="button">Decode</button>
+        </div>
+        <textarea
+          id="samlInput"
+          spellcheck="false"
+          placeholder="Paste SAMLResponse=PHNhbWxwOlJlc3BvbnNl... or the raw base64 payload"
+        ></textarea>
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="results-grid" aria-label="Decoded SAML details">
+        <section class="panel" aria-labelledby="summary-title">
+          <h2 id="summary-title">Summary</h2>
+          <dl id="summaryList" class="summary-list"></dl>
+        </section>
+
+        <section class="panel" aria-labelledby="warnings-title">
+          <h2 id="warnings-title">Warnings</h2>
+          <ul id="warningsList" class="warnings-list"></ul>
+        </section>
+      </section>
+
+      <section class="panel" aria-labelledby="attributes-title">
+        <h2 id="attributes-title">Attributes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="attributesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel xml-panel" aria-labelledby="xml-title">
+        <h2 id="xml-title">Pretty XML</h2>
+        <pre id="xmlOutput" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
