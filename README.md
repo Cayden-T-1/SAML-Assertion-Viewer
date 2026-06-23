@@ -1,3 +1,21 @@
+## Security Warning
+
+Do not paste production SAML assertions, customer assertions, active SAML responses, or real identity provider output into hosted, public, or third-party versions of this tool.
+
+SAML assertions may contain sensitive identity information, including names, email addresses, user IDs, groups, roles, attributes, session details, issuer information, audience values, and authentication context. A SAML response may also include signatures, certificates, or other security-relevant metadata.
+
+Use this tool only with:
+
+- Fake assertions
+- Lab-generated SAML responses
+- Sanitized examples
+- Non-production identity provider output
+- Test tenant data approved for debugging
+
+If you need to inspect a production SAML assertion, use an approved internal process and a trusted local environment. Do not paste production assertions into public websites, shared demos, screenshots, issue reports, or hosted tools that have not been reviewed and approved.
+
+If a production assertion is accidentally exposed, treat it as a security incident and notify the appropriate project owner or security contact.
+
 # SAML Assertion Viewer
 
 A lightweight browser tool for decoding and inspecting SAML responses. Paste a `SAMLResponse=...` value or raw Base64 SAML payload, then view the decoded XML, key assertion fields, attributes, and basic validation warnings.
